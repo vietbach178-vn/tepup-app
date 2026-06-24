@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tepup-app · Explore &amp; Content Strategy (v1.0)</title>
+<style>
+  :root{
+    --ink:#1a1f2b; --muted:#5b6577; --line:#e4e7ee; --bg:#fbfbfd;
+    --accent:#2f6f4f; --accent-soft:#e8f2ec;
+    --hot:#b4541f; --hot-soft:#fbeee5; --ever:#2b5c8a; --ever-soft:#e7eff6;
+    --warn:#b42318; --warn-soft:#fde8e8; --chip:#eef1f6; --purple:#6b4794; --purple-soft:#efe9f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;font-size:16px}
+  .wrap{max-width:880px;margin:0 auto;padding:56px 24px 96px}
+  header.hero{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:36px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-size:32px;line-height:1.15;margin:.35em 0 .2em}
+  .lead{font-size:18px;color:var(--muted);margin:.3em 0 0}
+  h2{font-size:21px;margin:46px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+  h3{font-size:16px;margin:24px 0 8px}
+  p{margin:.5em 0}.muted{color:var(--muted)}
+  ul,ol{margin:.4em 0;padding-left:1.2em}li{margin:.28em 0}
+  code{background:var(--chip);padding:1px 6px;border-radius:5px;font-size:.9em}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f3f5f9;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  .rule{background:var(--accent-soft);border-left:4px solid var(--accent);padding:16px 20px;border-radius:0 10px 10px 0;margin:18px 0}
+  .rule b{color:var(--accent)}
+  .test{background:#0f1622;color:#dfe6f1;border-radius:12px;padding:18px 22px;margin:16px 0;font-size:14.5px}
+  .test .q{color:#8fd6ad;font-weight:700}
+  .test .ok{color:#8fd6ad}.test .no{color:#e0a08f}
+  .sketch{background:#0f1622;color:#dfe6f1;border-radius:14px;padding:22px 24px;margin:18px 0;
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;overflow-x:auto;white-space:pre}
+  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .lane{border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
+  .lane.hot{background:var(--hot-soft);border-color:#eecdb8}
+  .lane.ever{background:var(--ever-soft);border-color:#c8d9e8}
+  .lane h3{margin-top:0}
+  .lane.hot h3{color:var(--hot)}.lane.ever h3{color:var(--ever)}
+  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;margin:2px 4px 2px 0}
+  .b-p0{background:var(--warn-soft);color:var(--warn)}.b-p1{background:var(--hot-soft);color:var(--hot)}
+  .b-ok{background:var(--accent-soft);color:var(--accent)}.b-no{background:var(--warn-soft);color:var(--warn)}
+  .callout{background:var(--purple-soft);border-left:4px solid var(--purple);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+  .callout b{color:var(--purple)}
+  .topicgrid{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .topic{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  @media(max-width:640px){.lanes{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">TEP06 · Tepup-app · Explore &amp; Content Strategy</div>
+  <h1>Màn Explore &amp; Cơ chế chọn nội dung</h1>
+  <p class="lead">Trang chủ = màn khám phá content về các chủ đề quan trọng. Tài liệu này note kỹ: cơ chế chọn · định dạng · chủ đề · loại nội dung — và cách chống <em>outdate</em>.</p>
+</header>
+
+<p class="muted">Tham chiếu: home của ViVii lấy <strong>format làm xương sống</strong> (short “Hỗn loạn cỡ nhỏ” / podcast “vừa rửa bát vừa học” / “Dòng nội dung” trộn long-video). Tepup-app <strong>khác</strong>: engine J1–J4 bất biến theo format, nên xương sống không phải format — mà là <strong>độ tươi (freshness)</strong>.</p>
+
+<h2>1. Nghịch lý nền &amp; nguyên tắc bất di</h2>
+<p><strong>Nghịch lý:</strong> kỹ năng (J1–J4) là evergreen, nhưng nội dung cụ thể thì mau hỏng. Nếu Explore = feed tin tức, kho luôn cũ + bảo trì vô tận.</p>
+<div class="rule">
+  <b>Nguyên tắc 1 — Curate ĐẦU VÀO, không pre-compute ĐẦU RA.</b><br>
+  Chọn <em>bài nào đáng đọc</em> (giữ engine sống, J1–J3 chạy live) — KHÔNG phân tích sẵn <em>bài nói gì</em> (giết engine, app sụp thành thư viện bài giảng). Curate input ≠ pre-compute output.
+</div>
+<div class="rule">
+  <b>Nguyên tắc 2 — Curate theo trục VUÔNG GÓC với phân tích; cấm trục MÃ HOÁ đáp án.</b><br>
+  ✅ Trục vuông góc (an toàn): chủ đề · nguồn · độ tươi · tầm quan trọng · độ đa dạng góc nhìn.<br>
+  ❌ Trục mã hoá đáp án (cấm): “bài này dùng bias gì” · “có đáng tin không” · “nguồn chắc không”.
+</div>
+<div class="test">
+  <div class="q">PHÉP THỬ (dán lên tường khi thiết kế Explore):</div>
+  “Nếu nói cho người dùng biết LÝ DO bài này được hiện ra — điều đó có lộ kết quả phân tích họ đáng lẽ tự làm không?”<br><br>
+  <span class="ok">✅ “Vì nó về <b>thuế</b>” → không lộ gì.</span><br>
+  <span class="no">❌ “Vì nó là <b>ví dụ cherry-pick</b>” → lộ thẳng kết luận J3.</span>
+</div>
+<p class="muted">Hệ quả đẹp: curate theo trục <strong>“đa dạng góc nhìn”</strong> (hiện nhiều bài trái chiều cùng một chủ đề) vừa an toàn vừa <em>nuôi</em> J3 — người dùng tự so framing.</p>
+
+<h2>2. Xương sống: Hai làn Freshness</h2>
+<div class="lanes">
+  <div class="lane hot">
+    <h3>🔥 ĐANG NÓNG</h3>
+    <p class="muted" style="margin-top:0">“Đang xảy ra quanh bạn”</p>
+    <ul>
+      <li>Content tươi về vấn đề đang sống</li>
+      <li><strong>Time-boxed</strong>: mặc định HẾT HẠN → rời home vào archive</li>
+      <li>Perishable <em>có chủ đích</em> — “outdate” là hành vi đã thiết kế, không phải lỗi</li>
+    </ul>
+  </div>
+  <div class="lane ever">
+    <h3>🏛️ NỀN TẢNG</h3>
+    <p class="muted" style="margin-top:0">“Hiểu một lần, dùng mãi”</p>
+    <ul>
+      <li>Content mà giá trị không phân rã</li>
+      <li>Explainer cơ chế (commons TepUp), sách, tiểu luận nền, mẫu vật bền</li>
+      <li>Curate chậm, ổn định — KHÔNG cũ vì không giả vờ là tin</li>
+    </ul>
+  </div>
+</div>
+<p><strong>Tiêu chí xếp làn = độ bền của GIÁ TRỊ, không phải ngày đăng.</strong> Một video 2 năm tuổi vẫn ở Nền tảng nếu nó dạy cơ chế/kỹ thuật bền.</p>
+
+<h3>Vòng đời content</h3>
+<div class="sketch">  ┌──────────────┐   cổng "tốt nghiệp" (1 chiều)   ┌──────────────┐
+  │  🔥 ĐANG NÓNG │ ───────────────────────────────► │  🏛️ NỀN TẢNG  │
+  │  time-boxed   │   nếu hoá ra là mẫu vật bền       │  evergreen    │
+  └──────┬───────┘   (cơ chế còn đúng / bias kinh điển)└──────────────┘
+         │ hết cửa sổ thời gian
+         ▼
+     📦 ARCHIVE  (rụng khỏi home; vẫn tra được)
+</div>
+<p class="muted">→ “Outdate” được xử gọn: <strong>đồ nóng tự rụng trừ khi kiếm được vé evergreen.</strong> Cổng một chiều — Nền tảng không tụt ngược về nóng.</p>
+
+<h3>Phác layout Trang chủ</h3>
+<div class="sketch">┌─ TRANG CHỦ (Explore) ───────────────────────────┐
+│                                                  │
+│  🔥 ĐANG NÓNG          (xoay vòng, có dấu ngày)   │
+│   ⟨Thuế⟩  [thẻ] [thẻ] [thẻ] →                     │
+│   ⟨Lừa đảo số⟩ [thẻ] [thẻ] →                      │
+│                                                  │
+│  🏛️ NỀN TẢNG           (ổn định)                  │
+│   ⟨Cơ chế⟩ [explainer] [explainer] →             │
+│   ⟨Sách & tiểu luận⟩ [thẻ] [thẻ] →               │
+│   (trong làn, có thể bày theo format kiểu ViVii) │
+│                                                  │
+│  Mỗi thẻ: nguồn · format · ngày · 🔖 bookmark    │
+│  Chạm thẻ → engine J1–J4 chạy LIVE                │
+└──────────────────────────────────────────────────┘
+ Nav (đề xuất): Trang chủ · Khám phá · Sổ tay* · Thư viện
+ *“Từ vựng” của ViVii → đổi thành Sổ tay/Thủ thuật (mở)
+</div>
+
+<h2>3. Cơ chế NẠP content</h2>
+<p>Theo thác <strong>Curated → Crowdsource → AI</strong>, đặc biệt cho làn nóng (nơi rủi ro cao nhất):</p>
+<ul>
+  <li><strong>Editorial-seed theo chủ đề bền</strong> + <strong>bộ lọc dân-sinh / phi-đối-đầu</strong> (Q2) làm tầng đầu.</li>
+  <li><strong>Crowd</strong> (contributor: luật sư/nhà báo/cộng đồng) gửi đề cử, team duyệt.</li>
+  <li><strong>AI chỉ TRỢ</strong> — gợi ý ứng viên theo trục vuông-góc, <em>không tự đăng</em>.</li>
+</ul>
+<div class="callout">
+  <b>Vì sao KHÔNG để thuật toán engagement quyết:</b> popular ≠ đáng phân tích, và auto-crawl trending mạng VN sẽ hút đúng thứ chính-trị-nóng mà Q2 cấm. Làn nóng <strong>luôn qua cổng an toàn của người</strong>.
+</div>
+
+<h2>4. Định dạng (format)</h2>
+<p>Engine text-first → mọi format phải thành text. Format <strong>không phải backbone</strong>, chỉ là lớp trình bày/filter trong làn.</p>
+<table>
+  <tr><th>Nhóm</th><th>Format</th><th>Ưu tiên</th><th>Ghi chú engine</th></tr>
+  <tr><td rowspan="5">Native-text<br>(vào thẳng)</td><td>Báo / bài viết</td><td><span class="badge b-p0">P0</span></td><td>text sẵn</td></tr>
+  <tr><td>Reddit thread</td><td><span class="badge b-p0">P0</span></td><td>nhiều giọng</td></tr>
+  <tr><td>Substack essay</td><td><span class="badge b-p0">P0</span></td><td>lập luận dài</td></tr>
+  <tr><td>Facebook post</td><td><span class="badge b-p0">P0</span></td><td>ngắn, ít nguồn</td></tr>
+  <tr><td>Sách / PDF</td><td><span class="badge b-p0">P0</span></td><td>chunk dài</td></tr>
+  <tr><td rowspan="2">Cần transcribe</td><td>YouTube / video</td><td><span class="badge b-p1">P1</span></td><td>pipeline transcribe, dễ sai</td></tr>
+  <tr><td>Podcast / audio</td><td><span class="badge b-p1">P1</span></td><td>rảnh tay, transcribe</td></tr>
+</table>
+
+<h2>5. Loại nội dung (content type)</h2>
+<p><strong>Chốt: loại nội dung chỉ là NHÃN để lọc; engine đọc đồng nhất J1–J4</strong> (đơn giản, nhất quán). Nhãn giúp người dùng duyệt &amp; đặt kỳ vọng, không đổi pipeline.</p>
+<table>
+  <tr><th>Loại</th><th>Hình dạng lập luận</th><th>Kỳ vọng người đọc</th></tr>
+  <tr><td>Tin tức</td><td>claim + nguồn</td><td>soi nguồn (J2)</td></tr>
+  <tr><td>Quan điểm / xã luận</td><td>luận đề + lý lẽ</td><td>soi lập luận &amp; lệch (J1c/J3)</td></tr>
+  <tr><td>Tiểu luận sâu</td><td>lập luận dài, nhiều ý</td><td>cấu trúc + nền tảng (J1c/J4)</td></tr>
+  <tr><td>Explainer</td><td>giải thích, ít bias</td><td>hiểu cơ chế (J4)</td></tr>
+  <tr><td>Thảo luận (Reddit/FB)</td><td>nhiều giọng, không 1 thesis</td><td>soi theo từng claim</td></tr>
+  <tr><td>Sách / chương</td><td>dài, nhiều luận đề</td><td>đọc theo chunk</td></tr>
+</table>
+<p class="muted">Lưu ý mở: dù engine đồng nhất, “thảo luận nhiều giọng” (Reddit/FB) và “sách dài” vẫn cần cách <em>chunk</em> phù hợp — ghi ở Open questions.</p>
+
+<h2>6. Chủ đề (topic) — lớp chống outdate</h2>
+<p>Chủ đề là tầng <strong>bền</strong>: content xoay vòng, chủ đề ở lại. Chọn theo Q2 — ưu tiên <strong>dân sinh, phi đối đầu</strong>. Bộ khởi đầu đề xuất (biên tập, mở rộng dần):</p>
+<div class="topicgrid">
+  <span class="topic">Thuế &amp; ngân sách công</span>
+  <span class="topic">Đất đai &amp; nhà ở</span>
+  <span class="topic">Lao động &amp; việc làm</span>
+  <span class="topic">Tiêu dùng &amp; quyền người mua</span>
+  <span class="topic">Lừa đảo &amp; an toàn số</span>
+  <span class="topic">Môi trường &amp; sức khoẻ</span>
+  <span class="topic">Giáo dục</span>
+  <span class="topic">Y tế &amp; bảo hiểm</span>
+  <span class="topic">Giao thông &amp; hạ tầng</span>
+  <span class="topic">Tài chính cá nhân &amp; kinh tế</span>
+  <span class="topic">Tư duy &amp; truyền thông</span>
+</div>
+
+<h2>7. Bảng tổng hợp cơ chế chọn</h2>
+<table>
+  <tr><th>Quyết định</th><th>Chốt</th></tr>
+  <tr><td>Bản chất Explore</td><td>Curate ĐẦU VÀO, engine chạy LIVE (không pre-compute)</td></tr>
+  <tr><td>Trục curate</td><td>Vuông góc với phân tích (chủ đề/nguồn/tươi/quan trọng/đa chiều)</td></tr>
+  <tr><td>Xương sống</td><td>Hai làn Freshness: 🔥 Đang nóng · 🏛️ Nền tảng</td></tr>
+  <tr><td>Vòng đời</td><td>Nóng hết hạn → archive; cổng tốt-nghiệp 1 chiều lên Nền tảng</td></tr>
+  <tr><td>Tiêu chí xếp làn</td><td>Độ bền của GIÁ TRỊ, không phải ngày đăng</td></tr>
+  <tr><td>Nạp làn nóng</td><td>Editorial-seed + bộ lọc an toàn; crowd/AI trợ, không tự đăng</td></tr>
+  <tr><td>Định dạng</td><td>Native-text P0 · Video/Podcast P1; format = lớp trình bày</td></tr>
+  <tr><td>Loại nội dung</td><td>Nhãn để lọc; engine đọc đồng nhất</td></tr>
+  <tr><td>Chủ đề</td><td>Lớp chống outdate; dân-sinh, phi-đối-đầu</td></tr>
+</table>
+
+<h2>8. Câu hỏi còn để ngỏ</h2>
+<ul>
+  <li>Cửa sổ thời gian của làn nóng là bao lâu trước khi hết hạn? (7 ngày? 30 ngày? theo chủ đề?)</li>
+  <li>Tiêu chí cụ thể của “cổng tốt nghiệp” lên Nền tảng — ai duyệt, ngưỡng nào.</li>
+  <li>Cách chunk “thảo luận nhiều giọng” (Reddit/FB) &amp; sách dài cho engine.</li>
+  <li>Bộ lọc an toàn (dân-sinh/phi-đối-đầu) định nghĩa &amp; vận hành thế nào — thủ công hay có AI tiền-lọc.</li>
+  <li>Bản đồ nav cuối (Khám phá vs Trang chủ khác nhau ra sao; “Từ vựng” → “Sổ tay/Thủ thuật”).</li>
+  <li>Cá nhân hoá: home có theo chủ đề người dùng quan tâm không, hay cố định biên tập?</li>
+</ul>
+
+<footer>
+  Tepup-app · Explore &amp; Content Strategy v1.0 · Brainstorm output. Xương sống: 2 làn Freshness · Nguyên tắc nền: curate input ≠ pre-compute output.
+</footer>
+
+</div>
+</body>
+</html>

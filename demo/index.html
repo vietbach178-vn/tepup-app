@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tepup-app · Demo Multi-Agent</title>
+<style>
+:root{
+  --ink:#1a1f2b; --muted:#5b6577; --line:#e4e7ee; --bg:#fbfbfd; --panel:#fff;
+  --accent:#2f6f4f; --accent-soft:#e8f2ec;
+  --j1:#2f6f4f; --j1s:#e8f2ec; --j2:#2b5c8a; --j2s:#e7eff6;
+  --j3:#b4541f; --j3s:#fbeee5; --j4:#6b4794; --j4s:#efe9f6;
+  --chip:#eef1f6; --shadow:0 1px 3px rgba(20,30,50,.06),0 8px 24px rgba(20,30,50,.06);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+.screen{display:none}
+.screen.active{display:block}
+
+/* ====== brand bar ====== */
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.brand .dot{width:22px;height:22px;border-radius:7px;background:var(--accent);
+  display:grid;place-items:center;color:#fff;font-size:13px}
+.kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+/* ====== SCREEN 1 · INPUT ====== */
+#s-input .wrap{max-width:760px;margin:0 auto;padding:64px 24px 96px}
+#s-input header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:30px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+#s-input h1{font-size:30px;line-height:1.14;margin:.5em 0 .15em;letter-spacing:-.02em}
+#s-input .lead{font-size:17px;color:var(--muted);margin:0}
+.engine-strip{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.engine-strip .nac{font-size:12px;font-weight:700;padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.nac.n1{color:var(--j1);border-color:#cfe3d8}.nac.n2{color:var(--j2);border-color:#cfdded}
+.nac.n3{color:var(--j3);border-color:#eed7c6}.nac.n4{color:var(--j4);border-color:#dccfe9;opacity:.55}
+textarea#input{width:100%;min-height:230px;resize:vertical;padding:18px 20px;border-radius:14px;
+  border:1px solid var(--line);background:#fff;font-size:15px;line-height:1.7;color:var(--ink);
+  box-shadow:var(--shadow);outline:none}
+textarea#input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.input-formats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.fmt{font-size:12.5px;font-weight:600;color:var(--muted);padding:6px 12px;border-radius:8px;
+  background:var(--chip);border:1px solid transparent;display:inline-flex;gap:6px;align-items:center}
+.fmt.dis{opacity:.5}
+.samplebar{margin:22px 0 6px}
+.samplebar .lbl{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.sample-list{display:flex;flex-direction:column;gap:10px}
+.sample-chip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:12px;
+  border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);transition:.15s}
+.sample-chip:hover{border-color:var(--accent);transform:translateY(-1px)}
+.sample-chip.picked{border-color:var(--accent);background:var(--accent-soft)}
+.sample-chip.picked .ic{background:var(--accent);color:#fff}
+.sample-chip .ic{width:38px;height:38px;border-radius:9px;background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;font-size:18px;flex:none}
+.sample-chip .t b{font-size:14.5px}.sample-chip .t div{font-size:12.5px;color:var(--muted)}
+.cta-row{display:flex;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.btn{border:none;border-radius:11px;padding:14px 26px;font-size:15px;font-weight:700;background:var(--accent);color:#fff;
+  box-shadow:0 6px 16px rgba(47,111,79,.25);transition:.15s}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.hint{font-size:12.5px;color:var(--muted)}
+.demo-note{margin-top:40px;font-size:12.5px;color:var(--muted);background:var(--accent-soft);
+  border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0}
+
+/* ====== SCREEN 2 · ORCHESTRATION ====== */
+#s-run .wrap{max-width:760px;margin:0 auto;padding:64px 24px}
+#s-run .run-head{text-align:center;margin-bottom:8px}
+#s-run h2{font-size:22px;margin:18px 0 4px;letter-spacing:-.01em}
+#s-run .sub{color:var(--muted);font-size:14px;margin:0}
+.pipe{margin:38px auto 0;max-width:560px}
+.agent{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:#fff;
+  border:1px solid var(--line);box-shadow:var(--shadow);margin:0;position:relative;opacity:.5;transition:.35s}
+.agent.live{opacity:1}
+.agent.done{opacity:1}
+.agent .av{width:42px;height:42px;border-radius:11px;flex:none;display:grid;place-items:center;
+  font-size:15px;font-weight:800;color:#fff}
+.agent.orch .av{background:var(--ink)}
+.agent.a1 .av{background:var(--j1)} .agent.a2 .av{background:var(--j2)} .agent.a3 .av{background:var(--j3)}
+.agent .body{flex:1;min-width:0}
+.agent .nm{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.agent .role{font-size:12px;color:var(--muted);font-weight:600}
+.agent .stat{font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;margin-left:auto}
+.stat.queued{background:var(--chip);color:var(--muted)}
+.stat.running{background:var(--j2s);color:var(--j2)}
+.stat.doneb{background:var(--j1s);color:var(--j1)}
+.agent .log{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--muted);
+  margin-top:8px;min-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agent .bar{height:3px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
+.agent .bar i{display:block;height:100%;width:0;background:var(--j2);transition:width .3s linear}
+.connector{width:2px;height:18px;background:var(--line);margin:2px 0 2px 38px}
+.parallel-wrap{display:flex;gap:14px}
+.parallel-wrap .agent{flex:1}
+.parallel-label{text-align:center;font-size:11.5px;color:var(--muted);font-weight:700;margin:14px 0 6px;
+  text-transform:uppercase;letter-spacing:.08em}
+.spinner{width:13px;height:13px;border:2px solid rgba(43,92,138,.25);border-top-color:var(--j2);
+  border-radius:50%;display:inline-block;animation:spin .7s linear infinite;vertical-align:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.skip{margin:34px auto 0;display:block}
+
+/* ====== SCREEN 3 · RESULT (split view) ====== */
+#s-result{height:100vh;display:none;flex-direction:column}
+#s-result.active{display:flex}
+.topbar{display:flex;align-items:center;gap:14px;padding:11px 20px;border-bottom:1px solid var(--line);
+  background:#fff;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.topbar .doc{min-width:0;flex:1}
+.topbar .doc b{font-size:14px;display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .doc span{font-size:11.5px;color:var(--muted)}
+.layers{display:flex;gap:7px;flex-wrap:wrap}
+.layer{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:9px;border:1.5px solid var(--line);
+  background:#fff;color:var(--muted);display:inline-flex;gap:6px;align-items:center;transition:.12s;user-select:none}
+.layer .sw{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.35}
+.layer.on .sw{opacity:1}
+.layer.l1.on{color:var(--j1);border-color:var(--j1);background:var(--j1s)}
+.layer.l2.on{color:var(--j2);border-color:var(--j2);background:var(--j2s)}
+.layer.l3.on{color:var(--j3);border-color:var(--j3);background:var(--j3s)}
+.layer.l4{opacity:.5;cursor:not-allowed}
+.depth{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:600}
+.depth .knob{width:42px;height:22px;border-radius:20px;background:var(--chip);position:relative;border:1px solid var(--line);transition:.15s}
+.depth .knob::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;
+  top:2px;left:2px;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:.15s}
+.depth.deep .knob{background:var(--accent)}
+.depth.deep .knob::after{left:22px}
+
+.split{flex:1;display:flex;min-height:0}
+.reader{flex:1.35;overflow-y:auto;padding:34px clamp(20px,4vw,56px) 80px}
+.reader-inner{max-width:680px;margin:0 auto}
+.reader h1.art{font-size:23px;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
+.reader .art-meta{font-size:12.5px;color:var(--muted);margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.reader p{margin:0 0 16px;font-size:16px;line-height:1.85}
+.reader p.sep{text-align:center;color:var(--line);letter-spacing:.4em;margin:22px 0}
+.reader h3.chap{font-size:15px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.03em;
+  margin:34px 0 16px;padding-top:18px;border-top:1px solid var(--line)}
+.reader h3.chap:first-child{border-top:none;padding-top:0;margin-top:0}
+
+.aside{flex:1;min-width:330px;max-width:430px;border-left:1px solid var(--line);background:var(--panel);
+  overflow-y:auto;padding:24px 24px 80px}
+
+/* highlights in text (điều khiển bởi lens-* trên body theo tab) */
+.h-thesis,.h-point,.h-claim{border-radius:4px;padding:1px 3px;transition:background .15s,box-shadow .15s}
+.h-claim{cursor:pointer}
+.h-point{cursor:pointer}
+.h-term{cursor:help}
+.b2{display:none}
+/* lens · Cây lập luận → tô luận đề/luận điểm/luận cứ */
+.lens-tree .h-thesis{background:#bfe1d0;font-weight:700;box-shadow:inset 0 -3px 0 var(--j1)}
+.lens-tree .h-point{background:#deeee6;font-weight:600;box-shadow:inset 0 -2px 0 #6ba585}
+.lens-tree .h-claim{background:#f1f7f3;box-shadow:inset 0 -1px 0 #bcd9c8}
+.lens-tree .h-claim:hover{background:#e4f0e9}
+/* lens · Thuật ngữ → gạch chân chấm */
+.lens-terms .h-term{border-bottom:2px dotted var(--j2)}
+.termflash{background:var(--j2s)!important;box-shadow:inset 0 -2px 0 var(--j2)!important;border-radius:4px}
+/* lens · Bias → tô đỏ luận cứ bị gắn cờ */
+.lens-bias .h-claim.bias{background:var(--j3s);box-shadow:inset 0 -2px 0 var(--j3);cursor:pointer}
+.lens-bias .h-claim.bias:hover{background:#f6ddca}
+/* legend trong panel J1 */
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-bottom:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:18px;height:13px;border-radius:3px;display:inline-block}
+.legend .sw-thesis{background:#bfe1d0;box-shadow:inset 0 -3px 0 var(--j1)}
+.legend .sw-point{background:#deeee6;box-shadow:inset 0 -2px 0 #6ba585}
+.legend .sw-claim{background:#f1f7f3;box-shadow:inset 0 -1px 0 #bcd9c8}
+.legend .sw-term{border-bottom:2px dotted var(--j2);height:11px;border-radius:0}
+/* J2 layer ON: badge appended */
+.h-claim .b2{display:none;font-size:11px;font-weight:800;margin-left:3px;vertical-align:1px}
+.lyr2 .h-claim .b2{display:inline}
+/* J3 layer ON: bias underline */
+.lyr3 .h-claim.bias{box-shadow:inset 0 -2px 0 var(--j3)}
+/* selected claim */
+.h-claim.sel{background:#fff4cc!important;box-shadow:inset 0 -2px 0 #e0a93b!important}
+.h-term:hover{background:var(--j2s)}
+
+/* aside panels */
+.pnl{margin-bottom:26px}
+.pnl > .ph{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.pnl > .ph .tg{font-size:11px;font-weight:800;color:#fff;padding:2px 7px;border-radius:5px}
+.tg.t1{background:var(--j1)}.tg.t2{background:var(--j2)}.tg.t3{background:var(--j3)}
+.pnl.hide{display:none}
+
+/* tabs */
+.tabs{display:flex;gap:4px;position:sticky;top:0;background:var(--panel);padding-bottom:12px;margin-bottom:14px;
+  border-bottom:1px solid var(--line);z-index:2;flex-wrap:wrap}
+.tab{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:9px;border:1px solid transparent;
+  background:transparent;color:var(--muted);transition:.12s}
+.tab:hover{background:#f3f5f9;color:var(--ink)}
+.tab.on{background:var(--accent);color:#fff}
+.tabhint{font-size:12.5px;color:var(--muted);line-height:1.55;background:#f6f8fb;border-radius:9px;
+  padding:10px 12px;margin-bottom:14px}
+.termrow{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:8px;cursor:pointer;transition:.12s}
+.termrow:hover{border-color:var(--j2);background:var(--j2s)}
+.termrow .tn{font-weight:700;font-size:14px;color:var(--j2)}
+.termrow .td{font-size:13px;color:var(--muted);line-height:1.55;margin-top:3px}
+
+/* context cards */
+.ctx-group-lbl{font-size:12px;font-weight:700;margin:6px 0 8px;display:flex;align-items:center;gap:7px}
+.ctx-group-lbl.must{color:#b42318}.ctx-group-lbl.should{color:var(--muted)}
+.ctx{border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:9px;background:#fff}
+.ctx .ct{font-weight:700;font-size:13.5px;margin-bottom:3px;display:flex;gap:7px;align-items:baseline}
+.ctx .ct .pin{font-size:10px;flex:none}
+.ctx .cs{font-size:13px;color:var(--muted);line-height:1.6}
+.ctx .deep{font-size:13px;line-height:1.65;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);
+  color:var(--ink);display:none}
+.ctx.open .deep{display:block}
+.ctx .dig{background:none;border:none;color:var(--j1);font-size:12px;font-weight:700;padding:6px 0 0;display:inline-flex;gap:4px}
+
+/* argument tree */
+.thesis-box{background:var(--j1s);border:1px solid #cfe3d8;border-radius:11px;padding:13px 15px;margin-bottom:14px}
+.thesis-box .tl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--j1);margin-bottom:5px}
+.thesis-box .tt{font-size:14px;line-height:1.55;font-weight:600}
+.pickable{cursor:pointer;transition:.12s}
+.thesis-box.pickable:hover{background:#d4ebde;border-color:#a9d2bb}
+.tree .pt{margin-bottom:6px}
+.tree .pt > .ptl{font-size:13.5px;font-weight:700;padding:8px 10px;border-radius:9px;background:#f6f8fb;
+  display:flex;gap:8px;align-items:flex-start}
+.tree .pt > .ptl.pickable:hover{background:#eef2f7}
+.tree .pt > .ptl .pid{font-size:11px;font-weight:800;color:var(--j1);flex:none;margin-top:1px}
+.tree .cl{display:flex;gap:9px;align-items:flex-start;padding:8px 10px 8px 22px;border-radius:9px;cursor:pointer;
+  font-size:13px;line-height:1.5;transition:.12s;border-left:2px solid var(--line);margin:3px 0 3px 14px}
+.tree .cl:hover{background:#f6f8fb}
+.tree .cl.sel{background:#fff4cc;border-left-color:#e0a93b}
+.tree .cl .ci{flex:none;font-size:13px}
+.tree .cl .clab{flex:1}
+.tree .cl .mini{font-size:11px;font-weight:800;color:var(--j3);flex:none}
+
+/* claim detail */
+.crumb{font-size:12px;color:var(--muted);margin-bottom:10px}
+.crumb b{color:var(--j1)}
+.claim-quote{font-size:15px;line-height:1.6;font-weight:600;border-left:3px solid #e0a93b;padding:4px 0 4px 14px;
+  margin-bottom:18px;background:#fffdf4}
+.det{border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin-bottom:13px}
+.det .dh{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.04em;margin-bottom:10px}
+.det.j2 .dh{color:var(--j2)} .det.j3 .dh{color:var(--j3)}
+.badge-big{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;padding:7px 12px;border-radius:9px;margin-bottom:9px}
+.b-none{background:#fde8e8;color:#b42318}
+.b-untrace{background:var(--j2s);color:var(--j2)}
+.b-match{background:var(--j1s);color:var(--j1)}
+.b-skew{background:var(--j3s);color:var(--j3)}
+.b-self{background:var(--chip);color:var(--muted)}
+.det .note{font-size:13px;color:var(--muted);line-height:1.6}
+.tech-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tech{font-size:11.5px;font-weight:700;background:var(--j3s);color:var(--j3);padding:3px 9px;border-radius:6px}
+.vs{display:grid;grid-template-columns:1fr;gap:9px}
+.vs .cell{border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.55}
+.vs .pro{background:#f3f7f3}.vs .pro .lbl{color:var(--j1)}
+.vs .con{background:var(--j3s)}.vs .con .lbl{color:var(--j3)}
+.vs .lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;display:block}
+
+/* J3 overview list */
+.ov{border-left:2px solid var(--j3);padding:4px 0 4px 12px;margin-bottom:11px}
+.ov .on{font-size:13.5px;font-weight:700;color:var(--j3)}
+.ov .od{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+
+.empty-hint{font-size:13px;color:var(--muted);background:#f6f8fb;border-radius:10px;padding:13px 15px;line-height:1.6}
+.disclaimer{font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+
+/* term popup */
+.pop{position:fixed;z-index:50;max-width:300px;background:var(--ink);color:#eef2f7;border-radius:11px;
+  padding:13px 15px;box-shadow:0 10px 30px rgba(10,15,25,.3);font-size:13px;line-height:1.6;display:none}
+.pop.show{display:block;animation:pop .12s ease}
+.pop .pt{font-weight:800;color:#fff;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.pop .pt .lk{font-size:10px;font-weight:700;background:rgba(255,255,255,.16);padding:1px 6px;border-radius:4px}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+
+@media(max-width:860px){
+  .split{flex-direction:column}
+  .aside{max-width:none;border-left:none;border-top:1px solid var(--line)}
+  .reader{flex:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SCREEN 1 · INPUT ============ -->
+<section id="s-input" class="screen active">
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand"><span class="dot">T</span> Tepup-app</div>
+        <h1>Đọc một văn bản — hiểu cho tới nơi</h1>
+        <p class="lead">Dán một bài viết. Hệ thống multi-agent sẽ phục dựng lập luận, kiểm nguồn và phơi thiên lệch.</p>
+      </div>
+      <div class="kicker">Demo · Engine 4 nấc</div>
+    </header>
+
+    <div class="engine-strip">
+      <span class="nac n1">J1 · Hiểu</span>
+      <span class="nac n2">J2 · Kiểm chứng nguồn</span>
+      <span class="nac n3">J3 · Bắt thiên lệch</span>
+      <span class="nac n4">J4 · Nền tảng (sắp có)</span>
+    </div>
+
+    <textarea id="input" placeholder="Dán bài viết / bài đăng / đoạn văn bản vào đây…"></textarea>
+
+    <div class="input-formats">
+      <span class="fmt">📝 Dán text</span>
+      <span class="fmt dis">🔗 URL báo điện tử</span>
+      <span class="fmt dis">📄 File PDF</span>
+      <span class="fmt dis">📚 Sách / ebook</span>
+    </div>
+
+    <div class="samplebar">
+      <div class="lbl">Hoặc thử với bài mẫu</div>
+      <div class="sample-list">
+        <button class="sample-chip" data-sample="fb">
+          <span class="ic">📌</span>
+          <span class="t">
+            <b>Kể chuyện cho mấy cháu ít hiểu biết</b>
+            <div>Bài đăng Facebook về phân biệt vùng miền · ~1.500 chữ</div>
+          </span>
+        </button>
+        <button class="sample-chip" data-sample="mill">
+          <span class="ic">📖</span>
+          <span class="t">
+            <b>Bàn về tự do — John Stuart Mill</b>
+            <div>Sách kinh điển · 5 chương · bản dịch Nguyễn Văn Trọng</div>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn" id="analyze" disabled>Phân tích →</button>
+      <span class="hint" id="hint">Dán text hoặc chọn bài mẫu để bắt đầu.</span>
+    </div>
+
+    <div class="demo-note">
+      <b>Đây là bản demo.</b> Phần multi-agent được mô phỏng và kết quả phân tích là dữ liệu dựng sẵn khớp với bài mẫu.
+      Cấu trúc đã sẵn sàng để cắm agent thật vào (thay <code>runAnalysis()</code> trong <code>app.js</code>).
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 2 · ORCHESTRATION ============ -->
+<section id="s-run" class="screen">
+  <div class="wrap">
+    <div class="run-head">
+      <div class="brand" style="justify-content:center"><span class="dot">T</span> Tepup-app</div>
+      <h2>Multi-agent đang phân tích…</h2>
+      <p class="sub">Một orchestrator điều phối các agent chuyên trách. <b>J1 chạy trước</b> để dựng cây lập luận — rồi <b>J2 &amp; J3 chạy song song</b>, cùng bám vào cây đó.</p>
+    </div>
+
+    <div class="pipe">
+      <div class="agent orch" id="ag-orch">
+        <div class="av">◆</div>
+        <div class="body">
+          <div class="nm">Orchestrator <span class="role">· điều phối &amp; tách đoạn</span><span class="stat queued">chờ</span></div>
+          <div class="log"></div>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+
+      <div class="connector"></div>
+
+      <div class="agent a1" id="ag-1">
+        <div class="av">J1</div>
+        <div class="body">
+          <div class="nm">Agent · Hiểu <span class="role">· bối cảnh · thuật ngữ · cây lập luận</span><span class="stat queued">chờ</span></div>
+          <div class="log"></div>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+
+      <div class="connector"></div>
+      <div class="parallel-label">⇊ J2 &amp; J3 chạy song song trên cây lập luận của J1 ⇊</div>
+
+      <div class="parallel-wrap">
+        <div class="agent a2" id="ag-2">
+          <div class="av">J2</div>
+          <div class="body">
+            <div class="nm">Kiểm chứng nguồn<span class="stat queued">chờ</span></div>
+            <div class="role">provenance dọc</div>
+            <div class="log"></div>
+            <div class="bar"><i></i></div>
+          </div>
+        </div>
+        <div class="agent a3" id="ag-3">
+          <div class="av">J3</div>
+          <div class="body">
+            <div class="nm">Bắt thiên lệch<span class="stat queued">chờ</span></div>
+            <div class="role">đối chứng ngang</div>
+            <div class="log"></div>
+            <div class="bar"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn ghost skip" id="skip">Bỏ qua animation →</button>
+  </div>
+</section>
+
+<!-- ============ SCREEN 3 · RESULT ============ -->
+<section id="s-result" class="screen">
+  <div class="topbar">
+    <button class="btn ghost" id="back" style="padding:8px 14px;font-size:13px">←</button>
+    <div class="doc">
+      <b id="docTitle">—</b>
+      <span id="docMeta">—</span>
+    </div>
+    <div class="depth" id="depth" title="Demo: núm độ sâu (chỉ minh hoạ)">
+      <span>Cơ bản</span><span class="knob"></span><span>Đào sâu</span>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="reader">
+      <div class="reader-inner">
+        <h1 class="art" id="artTitle"></h1>
+        <div class="art-meta" id="artMeta"></div>
+        <div id="artBody"></div>
+      </div>
+    </div>
+    <aside class="aside" id="aside"></aside>
+  </div>
+</section>
+
+<div class="pop" id="pop"></div>
+
+<script src="data-mill.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

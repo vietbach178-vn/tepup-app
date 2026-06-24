@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tepup-app · Core Feature List (v1.0)</title>
+<style>
+  :root{
+    --ink:#1a1f2b; --muted:#5b6577; --line:#e4e7ee; --bg:#fbfbfd;
+    --accent:#2f6f4f; --accent-soft:#e8f2ec;
+    --j1:#2f6f4f; --j1s:#e8f2ec; --j2:#2b5c8a; --j2s:#e7eff6;
+    --j3:#b4541f; --j3s:#fbeee5; --j4:#6b4794; --j4s:#efe9f6;
+    --chip:#eef1f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;font-size:16px}
+  .wrap{max-width:880px;margin:0 auto;padding:56px 24px 96px}
+  header.hero{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:36px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-size:32px;line-height:1.15;margin:.35em 0 .2em}
+  .lead{font-size:18px;color:var(--muted);margin:.3em 0 0}
+  h2{font-size:21px;margin:46px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+  p{margin:.5em 0}.muted{color:var(--muted)}
+  ul,ol{margin:.4em 0;padding-left:1.2em}li{margin:.26em 0}
+  code{background:var(--chip);padding:1px 6px;border-radius:5px;font-size:.9em}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f3f5f9;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+  .jblock{border:1px solid var(--line);border-radius:14px;padding:0;margin:22px 0;overflow:hidden;background:#fff}
+  .jhead{padding:16px 22px;color:#fff;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .jhead .tag{font-size:13px;font-weight:800;letter-spacing:.04em;background:rgba(255,255,255,.22);padding:2px 9px;border-radius:6px}
+  .jhead h3{margin:0;font-size:19px;color:#fff}
+  .jhead .dir{font-size:13px;opacity:.9;margin-left:auto;font-weight:600}
+  .jbody{padding:18px 22px}
+  .j1 .jhead{background:var(--j1)} .j2 .jhead{background:var(--j2)}
+  .j3 .jhead{background:var(--j3)} .j4 .jhead{background:var(--j4)}
+  .feat{border-left:3px solid var(--line);padding:6px 0 6px 14px;margin:14px 0}
+  .j1 .feat{border-color:var(--j1)} .j2 .feat{border-color:var(--j2)}
+  .j3 .feat{border-color:var(--j3)} .j4 .feat{border-color:var(--j4)}
+  .feat b{font-size:15px}
+  .feat .desc{color:var(--muted);font-size:14.5px;margin-top:2px}
+  .prio{font-size:11px;font-weight:800;padding:2px 8px;border-radius:5px;margin-left:6px;vertical-align:middle}
+  .p0{background:#fde8e8;color:#b42318}.p1{background:#fff3e0;color:#b4541f}.p2{background:#eef1f6;color:#5b6577}
+  .surface{background:#0f1622;color:#dfe6f1;border-radius:14px;padding:22px 24px;margin:18px 0;
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.7;overflow-x:auto}
+  .badge{display:inline-block;padding:1px 7px;border-radius:5px;font-size:12px;font-weight:700}
+  .ok{background:var(--j1s);color:var(--j1)}.warnb{background:var(--j3s);color:var(--j3)}.q{background:var(--j2s);color:var(--j2)}
+  .callout{background:var(--accent-soft);border-left:4px solid var(--accent);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  @media(max-width:640px){h1{font-size:26px}.jhead .dir{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">TEP06 · Tepup-app · Core Feature List</div>
+  <h1>Danh sách tính năng cốt lõi</h1>
+  <p class="lead">Engine phân tích 4 nấc + bề mặt trình đọc tương tác. Định vị đầy đủ ở <code>01.Positioning.html</code>.</p>
+</header>
+
+<h2>1. Bề mặt chính — Trình đọc tương tác</h2>
+<p>Đưa một văn bản vào → app hiển thị <strong>bài gốc nguyên văn</strong>, người dùng <strong>tap-để-giải-mã</strong> và <strong>bật/tắt từng lớp</strong> phân tích (Hiểu / Nguồn / Lệch / Nền tảng). Kèm một <strong>panel tóm tắt</strong> bên cạnh. Mỗi job có <strong>núm độ sâu</strong>: <em>Cơ bản ↔ Đào sâu</em>.</p>
+<div class="surface">
+┌──────────────────────────────┬───────────────────────┐
+│  BÀI GỐC (nguyên văn)          │  PANEL TÓM TẮT         │
+│  ……tap từ → định nghĩa         │  • Cây lập luận        │
+│  ……đoạn được tô theo lớp       │  • Huy hiệu nguồn      │
+│                                │  • Cờ thiên lệch       │
+│  [J1 Hiểu] [J2 Nguồn]          │  • Cơ chế gốc (TepUp)  │
+│  [J3 Lệch] [J4 Nền tảng]  ◄ overlay bật/tắt            │
+│  Núm độ sâu:  ◯ Cơ bản  ●  Đào sâu                     │
+└──────────────────────────────┴───────────────────────┘
+</div>
+
+<h2>2. Đầu vào</h2>
+<p>Đa định dạng, <strong>text-first</strong>:</p>
+<p>
+  <span class="badge ok">URL báo điện tử</span>
+  <span class="badge ok">Dán text thô (post, bài viết)</span>
+  <span class="badge ok">Sách / ebook</span>
+  <span class="badge ok">File PDF</span>
+</p>
+<p class="muted">Cả 4 nấc J1–J4 đều thao tác trên cùng một input này.</p>
+
+<h2>3. Tính năng theo từng nấc</h2>
+
+<!-- J1 -->
+<div class="jblock j1">
+  <div class="jhead"><span class="tag">J1</span><h3>HIỂU</h3><span class="dir">thái độ: trung lập · phục dựng · chưa phán xét</span></div>
+  <div class="jbody">
+    <div class="feat"><b>J1a · Bối cảnh nền</b> <span class="prio p0">P0</span>
+      <div class="desc">Đứng <strong>đầu tiên</strong>. App quét &amp; liệt kê <em>đủ</em> context bài tham chiếu vào một panel, chia <strong>🔴 Phải biết / ⚪ Nên biết</strong> (chống ngợp). Mỗi context là <strong>thẻ 2 tầng</strong>: tóm tắt 1–2 câu mặc định + nút <em>Đào sâu</em> mở briefing đầy đủ (nối J4). Phơi đủ để xử lý “unknown unknowns”.</div>
+    </div>
+    <div class="feat"><b>J1b · Giải mã thuật ngữ</b> <span class="prio p0">P0</span>
+      <div class="desc">Tap bất kỳ thuật ngữ hành chính/pháp lý (“cưỡng chế”, “thuế GTGT”, “lạm phát lõi”) → popup định nghĩa trung lập. Lớp thuật ngữ này cũng là <strong>trigger nối lên J4</strong> (cơ chế gốc).</div>
+    </div>
+    <div class="feat"><b>J1c · Bản đồ cấu trúc lập luận</b> <span class="prio p0">P0</span>
+      <div class="desc">App trích &amp; dựng cây <strong>Luận đề → Luận điểm → Luận cứ</strong>; mỗi nhánh click là nhảy về đoạn gốc trong bài. Đây là khung mà J2/J3 bám vào để gắn kết quả. (Không gọi hàm ý, không suy ý đồ.)</div>
+    </div>
+  </div>
+</div>
+
+<!-- J2 -->
+<div class="jblock j2">
+  <div class="jhead"><span class="tag">J2</span><h3>KIỂM CHỨNG NGUỒN</h3><span class="dir">hướng: NHÌN TRONG (provenance dọc)</span></div>
+  <div class="jbody">
+    <p class="muted" style="margin-top:0">Phạm vi: kiểm <em>xuất xứ/dẫn nguồn</em>, KHÔNG phán chân lý.</p>
+    <div class="feat"><b>Huy hiệu nguồn trên mỗi luận cứ</b> <span class="prio p0">P0</span>
+      <div class="desc">Mỗi luận cứ (J1c) nhận một huy hiệu: <span class="badge ok">✅ Có nguồn · khớp</span> <span class="badge warnb">⚠️ Có nguồn · lệch</span> <span class="badge q">🔍 Nguồn không truy được</span> <span class="badge warnb">❌ Không dẫn nguồn</span></div>
+    </div>
+    <div class="feat"><b>Đối chiếu nguồn ↔ trích dẫn</b> <span class="prio p1">P1</span>
+      <div class="desc">Với claim có dẫn nguồn: nguồn có <em>thật</em> không, và <em>có nói đúng</em> như bài trích không. Mở nguồn cạnh đoạn trích để so.</div>
+    </div>
+    <div class="feat"><b>Cờ “thiếu nguồn” + câu hỏi gợi ý</b> <span class="prio p0">P0</span>
+      <div class="desc">Claim vô nguồn → đánh dấu ❌ và dạy người dùng tự hỏi (“con số này ở đâu ra?”). App <em>không</em> tự đi xác minh ở J2 — việc tìm nguồn phản bác thuộc J3.</div>
+    </div>
+  </div>
+</div>
+
+<!-- J3 -->
+<div class="jblock j3">
+  <div class="jhead"><span class="tag">J3</span><h3>BẮT THIÊN LỆCH</h3><span class="dir">hướng: NHÌN NGOÀI (đối chứng ngang)</span></div>
+  <div class="jbody">
+    <p class="muted" style="margin-top:0">Cơ chế: phơi bằng chứng, KHÔNG kết luận “bài lệch”. Người dùng tự phán.</p>
+    <div class="feat"><b>Phơi chứng cứ thuận–nghịch cạnh nhau</b> <span class="prio p0">P0</span>
+      <div class="desc">Với mỗi luận cứ: “bài dùng chứng cứ A / tồn tại chứng cứ B ngược lại mà bài không nhắc”. App tìm <strong>cả thuận lẫn nghịch</strong> rồi đặt cạnh nhau — tránh tự nó cherry-pick chiều ngược.</div>
+    </div>
+    <div class="feat"><b>Cờ bias bỏ sót (omission)</b> <span class="prio p0">P0</span>
+      <div class="desc">Phát hiện fact liên quan bị giấu / mẫu khảo sát bị lờ / góc nhìn thiếu. Cờ ở cấp <em>node</em> (“có gì đó lệch ở đây”) — định danh hệ thống là việc của J4.</div>
+    </div>
+    <div class="feat"><b>Tìm nguồn phản bác cho cả nguồn được nêu</b> <span class="prio p1">P1</span>
+      <div class="desc">Kể cả claim đã có nguồn (đạt J2), app vẫn quét toàn cảnh xem có nguồn độc lập phản bác / dấu hiệu cherry-pick không.</div>
+    </div>
+  </div>
+</div>
+
+<!-- J4 -->
+<div class="jblock j4">
+  <div class="jhead"><span class="tag">J4</span><h3>HIỂU NỀN TẢNG</h3><span class="dir">cơ chế: KHỚP thư viện curated · không AI tự sáng tác</span></div>
+  <div class="jbody">
+    <div class="feat"><b>Cơ chế gốc (cánh cửa vào commons TepUp)</b> <span class="prio p1">P1</span>
+      <div class="desc">Trigger-term ở J1b → trỏ sự kiện tới một <strong>explainer cơ chế trung tính</strong> (“Cơ chế thu hồi đất”, “Thuế GTGT vận hành thế nào”): là gì · các bên · quy trình từng bước · quyền của bạn mỗi bước · bẫy thường gặp · căn cứ pháp lý. <strong>Tái dùng module khoá học TepUp</strong>, đánh chỉ mục theo trigger.</div>
+    </div>
+    <div class="feat"><b>Định danh playbook bias (Từ điển Thủ thuật)</b> <span class="prio p1">P1</span>
+      <div class="desc">Lùi ra cấp toàn bài: khớp các cờ J3 với một danh mục <strong>~15–25 kỹ thuật có tên cố định</strong> (cherry-pick, cân bằng giả, ngôn từ tải cảm xúc, người rơm, viện thẩm quyền, lờ tỷ lệ nền, framing…). Tap → thẻ giải thích + ví dụ. Dạy được, transferable.</div>
+    </div>
+    <div class="feat"><b>Núm “Đào sâu” trên J1/J2/J3</b> <span class="prio p2">P2</span>
+      <div class="desc">“Đào sâu fact” không là việc riêng — nó là núm độ-sâu vặn lên hết cỡ trên các job dưới: truy nguồn sơ cấp (sâu của J2), phơi giả định/định nghĩa ngầm (sâu của J1), chất lượng bằng chứng.</div>
+    </div>
+  </div>
+</div>
+
+<h2>4. Bảng tổng hợp &amp; ưu tiên</h2>
+<table>
+  <tr><th>Nấc</th><th>Tính năng</th><th>JTBD phục vụ</th><th>Ưu tiên</th></tr>
+  <tr><td>J1a</td><td>Bối cảnh nền (panel phân lớp, thẻ 2 tầng)</td><td>Hiểu</td><td><span class="prio p0">P0</span></td></tr>
+  <tr><td>J1b</td><td>Giải mã thuật ngữ (tap-để-hiểu)</td><td>Hiểu</td><td><span class="prio p0">P0</span></td></tr>
+  <tr><td>J1c</td><td>Bản đồ cấu trúc lập luận</td><td>Hiểu</td><td><span class="prio p0">P0</span></td></tr>
+  <tr><td>J2</td><td>Huy hiệu nguồn + cờ thiếu nguồn</td><td>Kiểm chứng</td><td><span class="prio p0">P0</span></td></tr>
+  <tr><td>J2</td><td>Đối chiếu nguồn ↔ trích dẫn</td><td>Kiểm chứng</td><td><span class="prio p1">P1</span></td></tr>
+  <tr><td>J3</td><td>Phơi chứng cứ thuận–nghịch + cờ bỏ sót</td><td>Bắt thiên lệch</td><td><span class="prio p0">P0</span></td></tr>
+  <tr><td>J3</td><td>Tìm nguồn phản bác toàn cảnh</td><td>Bắt thiên lệch</td><td><span class="prio p1">P1</span></td></tr>
+  <tr><td>J4</td><td>Cơ chế gốc (commons TepUp)</td><td>Hiểu nền tảng</td><td><span class="prio p1">P1</span></td></tr>
+  <tr><td>J4</td><td>Định danh playbook bias</td><td>Hiểu nền tảng</td><td><span class="prio p1">P1</span></td></tr>
+  <tr><td>—</td><td>Trình đọc tương tác + overlay + núm độ sâu</td><td>Mọi nấc</td><td><span class="prio p0">P0</span></td></tr>
+  <tr><td>—</td><td>Ingest đa định dạng (URL/text/sách/PDF)</td><td>Mọi nấc</td><td><span class="prio p0">P0</span></td></tr>
+</table>
+
+<div class="callout">
+  <strong>Mô hình nội dung (xuyên suốt mọi feature):</strong> thác fallback <strong>Curated → Crowdsource → AI</strong>. Tầng AI luôn gắn cờ <em>“chưa duyệt”</em>. Ở J4, AI chỉ <strong>KHỚP</strong> với thư viện curated (từ điển bias + thư viện cơ chế), không tự tổng hợp “sự thật nền” → né hallucinate &amp; né bình luận chính trị (giữ phi đối đầu).
+</div>
+
+<h2>5. Ranh giới (đồng bộ với Positioning)</h2>
+<ul>
+  <li>App <strong>mô tả &amp; phơi bằng chứng</strong>, không kết luận/chấm điểm thiên lệch thay người dùng.</li>
+  <li>J2 kiểm <strong>nguồn</strong>, không phán <strong>chân lý</strong>.</li>
+  <li>Không gamk hoá, không social/thảo luận công khai.</li>
+</ul>
+
+<h2>6. Câu hỏi còn để ngỏ</h2>
+<ul>
+  <li>Phạm vi MVP: ship J1 trước, hay J1+J2? Lộ trình các nấc.</li>
+  <li>Cơ chế trust/độ tin của tầng AI &amp; cách hiển thị độ chắc.</li>
+  <li>Quy trình kiểm duyệt nội dung crowdsource.</li>
+  <li>Bảo trì/version thư viện cơ chế khi luật thay đổi.</li>
+  <li>Xử lý transcript video (di sản ViVii) — có đưa vào sau không.</li>
+</ul>
+
+<footer>
+  Tepup-app · Core Feature List v1.0 · Brainstorm output. Engine 4 nấc J1→J4 · Beachhead: người trẻ 18–30.
+</footer>
+
+</div>
+</body>
+</html>
